@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitacorai — Arquitectura</title>
+<meta name="claude:search" content="Sitio web de portafolio profesional de un despacho de arquitectura, con proyectos residenciales, comerciales, de interiorismo, urbanismo y maquetas en España y México, más una sección de investigación sobre inteligencia artificial aplicada al proceso arquitectónico. El visitante filtra los proyectos por categoría y abre cada uno en una galería a pantalla completa. Diseño editorial de despacho contemporáneo: fondo claro, tipografía ancha, imágenes grandes y acento amarillo ácido.">
+<meta name="description" content="Bitacorai, grupo multidisciplinario de arquitectura. Portafolio de proyectos en España y México: arquitectura residencial, comercial, interiorismo, urbanismo, maquetas e investigación en IA aplicada a la arquitectura.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ed,#121211);--ink:light-dark(#121211,#efebe5);--mute:light-dark(#6b6862,#9c978f);--line:light-dark(#d9d5ce,#2c2b29);--card:light-dark(#e8e5df,#1c1c1a);--acc:#e6e33a;--on-acc:#121211}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:112%;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
+img{max-width:100%;display:block}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,112px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+#top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{font-family:Archivo,sans-serif;font-stretch:118%;font-weight:800;font-size:17px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:16px;height:16px;background:var(--acc);display:inline-block}
+#top nav{display:flex;gap:clamp(14px,2.4vw,34px);font-size:15px;flex-wrap:wrap;justify-content:flex-end}
+#top nav a{text-decoration:none;padding-block:10px;color:var(--mute)}
+#top nav a:hover{color:var(--ink)}
+@media(max-width:560px){#top nav a.opt{display:none}}
+</style>
+<header id="top"><div class="wrap">
+  <a class="logo" href="#inicio"><i></i>Bitacorai</a>
+  <nav><a href="#proyectos">Proyectos</a><a class="opt" href="#ia">Arq + IA</a><a href="#estudio">Estudio</a><a href="#contacto">Contacto</a></nav>
+</div></header>
+
+<style>
+#inicio{position:relative;min-height:min(88vh,860px);display:grid;align-items:end;color:#fff;overflow:hidden}
+#inicio>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+#inicio::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55))}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:end;gap:clamp(20px,4vw,64px);padding:max(5vw,16px);padding-top:120px}
+.plate{background:var(--acc);color:var(--on-acc);padding:clamp(22px,3vw,40px);width:min(440px,100%)}
+.plate h1{font-size:clamp(40px,6vw,72px);font-stretch:118%}
+.plate p{margin:14px 0 0;font-size:15px;line-height:1.45}
+.plate p b{font-weight:600}
+.hero-cap{justify-self:end;width:max-content;text-align:right;font-size:14px;opacity:.9;max-width:300px}
+.hero-cap b{display:block;font-family:Archivo,sans-serif;font-size:18px;font-weight:600}
+@media(max-width:700px){.hero-in{grid-template-columns:1fr}.hero-cap{justify-self:start;text-align:left}}
+</style>
+<section id="inicio">
+  <img src="img/salmo-1.jpg" alt="Casa Salmo, vivienda blanca escalonada sobre la ladera en Benisa" fetchpriority="high">
+  <div class="hero-in">
+    <div class="plate">
+      <h1>Bitacorai</h1>
+      <p>Grupo multidisciplinario con nuevos conceptos arquitectónicos para tus proyectos.</p>
+    </div>
+    <div class="hero-cap"><b>Casa Salmo</b>Benisa, Comunidad Valenciana · 2023</div>
+  </div>
+</section>
+
+
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
+.head h2{font-size:clamp(34px,5vw,52px)}
+.head p{margin:0;color:var(--mute);max-width:46ch}
+#filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+#filtros button{border:1px solid var(--line);background:none;border-radius:999px;padding:0 18px;min-height:44px;font-size:15px}
+#filtros button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2vw,28px) clamp(14px,1.6vw,24px)}
+.card{grid-column:span 4;background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:12px}
+.card.big{grid-column:span 6}
+.card figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:var(--card);position:relative}
+.card.big figure{aspect-ratio:16/10}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card img.fit{object-fit:contain;background:#fff;padding:4%}
+.card:hover img{transform:scale(1.035)}
+.card figure::after{content:"Ver proyecto";position:absolute;left:0;bottom:0;background:var(--acc);color:var(--on-acc);font-size:14px;font-weight:600;padding:8px 14px;transform:translateY(100%);transition:transform .3s}
+.card:hover figure::after,.card:focus-visible figure::after{transform:none}
+.card h3{font-size:clamp(19px,1.8vw,23px);font-stretch:108%;font-weight:600}
+.card .m{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:900px){.card,.card.big{grid-column:span 6}}
+@media(max-width:560px){.card,.card.big{grid-column:span 12}}
+</style>
+<section id="proyectos" class="band"><div class="wrap">
+  <div class="head"><h2>Proyectos</h2></div>
+  <div id="filtros" role="group" aria-label="Filtrar proyectos"></div>
+  <div id="grid"></div>
+</div></section>
+
+<style>
+#ia{background:#121211;color:#efebe5}
+#ia .head p{color:#a8a39b}
+.ia-lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start;margin-bottom:clamp(32px,4vw,56px)}
+.ia-lead h2{font-size:clamp(34px,5vw,52px)}
+.ia-lead h2 span{display:inline-block;background:var(--acc);color:var(--on-acc);padding:0 .18em;margin-top:.12em}
+.ia-lead p{margin:0 0 14px;color:#c9c4bc;max-width:62ch}
+#tecnicas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.tec figure{margin:0 0 14px;aspect-ratio:4/3;overflow:hidden;background:#1d1d1b}
+.tec img{width:100%;height:100%;object-fit:cover}
+.tec h3{font-size:20px;font-weight:600;font-stretch:108%;margin-bottom:6px}
+.tec p{margin:0;color:#a8a39b;font-size:15px}
+.tec small{display:block;color:var(--acc);font-size:13px;margin-bottom:6px}
+@media(max-width:900px){.ia-lead{grid-template-columns:1fr}#tecnicas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#tecnicas{grid-template-columns:1fr}}
+</style>
+<section id="ia" class="band"><div class="wrap">
+  <div class="ia-lead">
+    <h2>Arq + IA</h2>
+    <div>
+      <p>Línea de investigación sobre estrategias de inteligencia artificial para el proceso arquitectónico: desde la exploración conceptual con imágenes generativas hasta el control preciso de la geometría de un modelo 3D.</p>
+      <p>El objetivo es acortar el ciclo entre idea, modelo y representación: obtener en segundos imágenes fieles a un modelo de SketchUp, modificar materiales y objetos por segmentación de color, y producir recorridos virtuales y animaciones a partir de una sola imagen.</p>
+    </div>
+  </div>
+  <div id="tecnicas"></div>
+</div></section>
+
+<style>
+#estudio .grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
+#estudio h2{font-size:clamp(34px,5vw,52px);margin-bottom:22px}
+#estudio .bio p{margin:0 0 14px;max-width:60ch}
+.dato{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-block:12px;font-size:15px}
+.dato span{color:var(--mute)}
+#estudio h3{font-size:20px;font-weight:600;font-stretch:108%;margin:0 0 4px}
+.tray{list-style:none;margin:0 0 36px;padding:0}
+.tray li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;border-top:1px solid var(--line);padding-block:16px}
+.tray li:last-child{border-bottom:1px solid var(--line)}
+.tray b{font-family:Archivo,sans-serif;font-stretch:110%;font-weight:600;font-size:19px}
+.tray em{font-style:normal;color:var(--mute);font-size:14px;text-align:right}
+.tray p{grid-column:1/-1;margin:0;color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{border:1px solid var(--line);padding:6px 12px;font-size:14px}
+.chips span.ai{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+@media(max-width:900px){#estudio .grid2{grid-template-columns:1fr}}
+</style>
+<section id="estudio" class="band" style="border-top:1px solid var(--line)"><div class="wrap grid2">
+  <div class="bio">
+    <h2>Estudio</h2>
+    <p>Bitacorai es un grupo multidisciplinario de arquitectura que trabaja en todas las escalas del proyecto: del territorio y la planeación de fraccionamientos a la vivienda, el comercio y la hospitalidad, hasta el interiorismo y el mobiliario.</p>
+    <p>Con experiencia en España y México, el grupo integra la inteligencia artificial como herramienta de diseño y representación dentro de un flujo técnico de planos, modelos y detalles constructivos, para explorar nuevos conceptos arquitectónicos en cada proyecto.</p>
+  </div>
+  <div>
+    <h3>Herramientas</h3>
+    <div class="chips" id="soft"></div>
+  </div>
+</div></section>
+
+<style>
+#contacto{background:var(--acc);color:var(--on-acc)}
+#contacto .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:end}
+#contacto h2{font-size:clamp(40px,7vw,88px);font-stretch:118%}
+#contacto ul{list-style:none;margin:0;padding:0}
+#contacto li{border-top:1px solid rgba(18,18,17,.3);padding-block:14px;display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr);gap:12px}
+#contacto li span{opacity:.7;font-size:14px}
+#contacto a{text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+#contacto a:hover{text-decoration:underline}
+footer{padding:24px max(5vw,16px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+@media(max-width:800px){#contacto .wrap{grid-template-columns:1fr}}
+</style>
+<section id="contacto" class="band"><div class="wrap">
+  <h2>Hablemos de tu próximo proyecto.</h2>
+  <ul>
+    <li><span>Correo</span><a href="mailto:sesma707@gmail.com">sesma707@gmail.com</a></li>
+    <li><span>Instagram</span><a href="https://instagram.com/danielsesma" target="_blank" rel="noopener">@danielsesma</a></li>
+    <li><span>Renders</span><a href="https://instagram.com/labitacoradedanielon" target="_blank" rel="noopener">@labitacoradedanielon</a></li>
+    <li><span>LinkedIn</span>Daniel Sesma Hernández</li>
+  </ul>
+</div></section>
+<footer><span>© 2026 Bitacorai</span><span>Torreón, Coahuila · Valencia, España</span></footer>
+
+<style>
+#vista{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none}
+#vista.on{display:block}
+body.lock{overflow:hidden}
+.vbar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.vbar .n{color:var(--mute);font-size:14px}
+.vbtn{border:1px solid var(--line);background:none;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;font-size:15px}
+.vbtn:hover{background:var(--ink);color:var(--bg)}
+.gal{position:relative;background:#0f0f0e}
+#slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#slides::-webkit-scrollbar{display:none}
+#slides figure{flex:0 0 100%;scroll-snap-align:start;margin:0;height:min(72vh,780px);display:block}
+#slides img{max-height:100%;width:100%;height:100%;object-fit:contain}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:0;background:var(--acc);color:var(--on-acc);font-size:22px;display:grid;place-items:center}
+.gnav.p{left:12px}.gnav.x{right:12px}
+#cont{position:absolute;right:16px;bottom:14px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:4px 10px}
+#thumbs{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:#0f0f0e}
+#thumbs button{flex:0 0 auto;width:96px;height:64px;padding:0;border:2px solid transparent;background:#222;opacity:.55}
+#thumbs button[aria-current=true]{border-color:var(--acc);opacity:1}
+#thumbs img{width:100%;height:100%;object-fit:cover}
+.vinfo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);max-width:1240px;margin:0 auto;padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.vinfo h2{font-size:clamp(34px,5vw,56px);margin-bottom:18px}
+.vinfo .d p{margin:0 0 14px;max-width:62ch;font-size:17px}
+.vinfo .tag{display:inline-block;background:var(--acc);color:var(--on-acc);font-size:14px;font-weight:600;padding:4px 10px;margin-bottom:16px}
+.vnext{display:flex;justify-content:space-between;gap:16px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 56px}
+.vnext button{background:none;border:0;border-top:1px solid var(--line);padding:16px 0 0;text-align:left;flex:1}
+.vnext button:last-child{text-align:right}
+.vnext small{display:block;color:var(--mute);font-size:13px}
+.vnext b{font-family:Archivo,sans-serif;font-stretch:110%;font-size:clamp(18px,2.2vw,26px);font-weight:600}
+@media(max-width:800px){.vinfo{grid-template-columns:1fr}#slides figure{height:min(56vh,520px)}}
+</style>
+<div id="vista" role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vbar"><span class="n" id="vN"></span><button class="vbtn" id="vClose" aria-label="Cerrar proyecto">Cerrar ✕</button></div>
+  <div class="gal">
+    <div id="slides" tabindex="0" aria-label="Galería del proyecto"></div>
+    <button class="gnav p" id="gP" aria-label="Imagen anterior">←</button>
+    <button class="gnav x" id="gX" aria-label="Imagen siguiente">→</button>
+    <span id="cont"></span>
+  </div>
+  <div id="thumbs"></div>
+  <div class="vinfo">
+    <div class="d"><span class="tag" id="vC"></span><h2 id="vT"></h2><div id="vD"></div></div>
+    <div id="vM"></div>
+  </div>
+  <div class="vnext"><button id="vPrev"><small>Anterior</small><b></b></button><button id="vNext"><small>Siguiente</small><b></b></button></div>
+</div>
+
+<script>
+{
+const P=[
+{id:"alma",t:"Alma del Paraíso",c:"Hospitalidad",l:"Bacalar, Quintana Roo, México",y:"2026",r:"Bitacorai",big:1,
+ i:["alma-1","alma-2","alma-3","alma-plan"],
+ d:["Conjunto turístico frente a la laguna de Bacalar, organizado en terrazas que descienden entre la selva hacia el agua: diez bungalows, un lodge principal, un pabellón central, una explanada y el área de estacionamiento.","El bungalow prototipo parte de una sección triangular con cubierta de palma y estructura de madera, elevada sobre una plataforma. La planta, la fachada frontal y la lateral definen una pieza repetible, abierta al paisaje y de bajo impacto sobre el terreno."]},
+{id:"salmo",t:"Casa Salmo",c:"Residencial",l:"Benisa, Comunidad Valenciana, España",y:"2023",r:"Value Quality Service",big:1,
+ i:["salmo-1","salmo-2","salmo-3"],
+ d:["Vivienda unifamiliar escalonada sobre la ladera, con volúmenes blancos en voladizo que se abren hacia el Mediterráneo.","La piscina desbordante prolonga la terraza principal hacia el paisaje. En el interior, un gran ventanal de piso a techo y la escalera de huellas voladas ordenan la zona de día."]},
+{id:"miralta",t:"Casa Miralta",c:"Residencial",l:"Ciudad Victoria, Tamaulipas, México",r:"Bitacorai",
+ i:["miralta-1","miralta-2"],
+ d:["Residencia de dos niveles compuesta por volúmenes blancos puros, con un acceso enmarcado por un pórtico profundo y un cuerpo superior en voladizo.","Una ventana enmarcada en madera y los muros de piedra del jardín dan calidez y textura a una fachada de líneas sobrias.","Hacia el interior, una terraza techada con pérgola de madera se abre a la piscina y al muro de piedra verde, y comunica con el comedor exterior bajo una cubierta ligera."]},
+{id:"pabellon",t:"Pabellón comercial Viñedos",c:"Comercial",l:"Outlet Viñedos, Torreón, Coahuila",y:"2023",r:"VASE (independiente)",
+ i:["pabellon-1","pabellon-axo","pabellon-2","pabellon-3","pabellon-5","pabellon-4"],
+ d:["Módulo comercial ligero para un outlet a cielo abierto, pensado como una pieza repetible, desmontable y de rápida construcción.","La estructura se resuelve con columnas de PTR de 4″ y un piso técnico de PTR 1″×1″. La envolvente combina cortina metálica negra satinada, lámina de acero negro calibre 24, lambrín WPC color roble, panel rígido Durock y una cubierta de acero rolado con cubierta vegetal. La axonometría explotada documenta cada capa del sistema."]},
+{id:"colon",t:"Reinterpretación Calz. Colón 539",c:"Rehabilitación",l:"Torreón, Coahuila, México",r:"Proyecto profesional",
+ i:["colon-1","colon-2","colon-3","colon-4","colon-plantas"],
+ d:["Homenaje a lo que alguna vez se vivió en una casa construida en 1958: un símbolo nostálgico familiar reinterpretado con personajes del movimiento romántico francés, en referencia a quienes la habitaron.","Cada ilustración cuenta una historia distinta a través de uno de los cuatro personajes, situados en la misma casa y respetando a detalle su arquitectura y acabados: fachada principal, fachada posterior, cantina y escaleras."]},
+{id:"tau",t:"Ripple · Pabellón TAU Cerámica",c:"Académico",l:"Concurso TAU Cerámica",y:"2023",r:"Proyecto académico · MAAPUD",
+ i:["tau-1","tau-renders","tau-seccion","tau-axo","tau-alzados"],
+ d:["Ripple: elevación, curva o círculo que se forma en la superficie de una masa líquida a causa de una agitación o de un movimiento. El pabellón surge como una alegoría del mar Mediterráneo, tantas veces representado por Sorolla en sus pinturas.","Se dispone como un conjunto de curvas y ondas que emulan las olas del mar y guían al visitante por un recorrido sinuoso a lo largo de los paneles de azulejos. Cada curva tiene una altura distinta, plasmando los movimientos caóticos del mar, y cada recorrido converge en un área diferente (bar, sala de proyecciones, zona de negociación), de modo que la experiencia cambia cada vez que se transita el pabellón.","Los azulejos son los protagonistas: configuran la propia curva y el propio pabellón. Los expositores tienen cara frontal y trasera para mostrar el máximo número de piezas, y cada curva representa un efecto de TAU: Stone, Marble, Basic, Wood y Metal.","Sistema constructivo: módulos curvos prefabricados de fibra de vidrio, paneles metálicos prefabricados, varillas cilíndricas de fibra de vidrio y poliéster, carriles iluminados de aluminio para empotrar la estructura RHS y suelo técnico elevado de baldosa de acero de 60 × 60 cm."]},
+{id:"salmon",t:"El salmón de este plato",c:"Académico",l:"Instalación en la playa",r:"Proyecto académico · MAAPUD",
+ i:["salmon-1","salmon-2","salmon-3","salmon-planos","salmon-material"],
+ d:["Instalación circular sobre la arena de la playa: un recinto cilíndrico de cautiverio al que se accede por una escalera y desde cuyo interior la arena se transforma en agua.","La envolvente es una armadura metálica con pintura epóxica azul, cubierta con una malla gruesa translúcida a tensión que funciona como una pecera azul. Una tira LED de luz blanca, recargable con energía solar, recorre el perímetro del círculo para enmarcar la zona de cautiverio.","En el interior, módulos verticales de escape de goma se embonan entre sí según su altura, junto a una escalera fija prefabricada de plástico gris de una sola pieza. El conjunto se documenta en plantas, fachadas y cortes a escala 1:100."]},
+{id:"segovia",t:"Apartamentos Segovia",c:"Residencial",l:"Ciudad Victoria, Tamaulipas, México",r:"Bitacorai",
+ i:["segovia-1"],
+ d:["Edificio de departamentos en esquina con fachada de ladrillo aparente. Una celosía de block calado filtra la luz del acceso y un marco volado de concreto remata la composición."]},
+{id:"granreserva",t:"Casas Gran Reserva Viñedos",c:"Residencial",l:"Torreón, Coahuila, México",r:"Bitacorai",
+ i:["granreserva-1","granreserva-plan"],
+ d:["Prototipo de vivienda en dos niveles para un desarrollo residencial. La cochera techada, el muro de madera vertical y el volumen superior blanco definen una fachada compacta.","La planta en render cenital muestra la organización de la vivienda entre jardín frontal, áreas sociales y patio posterior."]},
+{id:"sagra",t:"Sagra II",c:"Residencial",l:"Sagra, Comunidad Valenciana, España",y:"2023",r:"Value Quality Service",
+ i:["sagra-1","sagra-plan"],
+ d:["Propuesta de vivienda de una planta en una parcela rodeada de árboles: un volumen horizontal bajo, con cubierta inclinada, que se extiende sobre el terreno.","El plan de conjunto sitúa la casa y la piscina alineadas en un mismo eje, rodeadas por la retícula de árboles existente."]},
+{id:"patacona",t:"Apartamento Patacona Beach",c:"Interiorismo",l:"Patacona, Comunidad Valenciana, España",r:"h architects",
+ i:["patacona-1","patacona-2"],
+ d:["Interiorismo de un apartamento junto a la playa: zona de estar y comedor integrada, con madera clara en pisos y mobiliario, sillas en azul profundo y obra gráfica como acento de color."]},
+{id:"manaw",t:"Manaw 10",c:"Interiorismo",l:"Valencia, España",r:"h architects",
+ i:["manaw-plan"],
+ d:["Restaurante de cocina japonesa-peruana. La planta de interiorismo organiza las áreas de mesas, la barra y los servicios dentro de un local entre medianeras."]},
+{id:"agustina",t:"Agustina 17",c:"Rehabilitación",l:"Valencia, España",r:"h architects",
+ i:["agustina-axo"],
+ d:["Rehabilitación estructural documentada en axonometría: demolición de vigas existentes para instalar nuevas vigas de madera bajo la cubierta original, nueva viga estructural de perfil HEB 200, retiro de un pilar y nueva cimentación con zapatas de 80 × 80 cm y vigas de atado de 40 × 40 cm."]},
+{id:"albalat",t:"Fachada Albalat",c:"Rehabilitación",l:"Albalat, Comunidad Valenciana, España",r:"h architects",
+ i:["albalat-1"],
+ d:["Rehabilitación de fachada: reparación de la cubierta en varios puntos de entrada de agua, traslado de la chimenea, recomposición del balcón y una nueva celosía exterior de madera que unifica la fachada."]},
+{id:"eliana",t:"La Eliana",c:"Interiorismo",l:"La Eliana, Comunidad Valenciana, España",r:"h architects",
+ i:["eliana-1"],
+ d:["Diseño de chimenea y muro de estar: un volumen vertical en tono piedra que integra el hogar y un mueble flotante de madera a todo lo largo del muro."]},
+{id:"interiores",t:"Proyectos de interiorismo",c:"Interiorismo",l:"México",r:"Proyecto profesional",
+ i:["interior-2","interior-1","interior-3","interior-4"],
+ d:["Serie de proyectos de interiorismo residencial centrados en el mobiliario fijo: recámara con cabecera tapizada y lambrín de madera, muro de televisión con chimenea, y estudios con libreros que combinan madera, metal negro y concreto."]},
+{id:"minima",t:"Casa mínima con mobiliario desmontable",c:"Experimental",l:"Proyecto experimental",r:"Micro arquitectura",
+ i:["minima-1","minima-2","minima-3"],
+ d:["Exploración de vivienda mínima en la que el mobiliario es el que define el espacio: silla, mesa y sillón transformables que se pliegan, combinan y desmontan para cambiar el uso de cada área a lo largo del día."]},
+{id:"perla",t:"Fraccionamiento Villas de la Perla",c:"Urbanismo",l:"Paseo del Tecnológico, Torreón, Coahuila",r:"Grupo Cadico",fit:1,
+ i:["perla-plan"],
+ d:["Fraccionamiento de vivienda de interés medio en las afueras de la ciudad, planeado a partir de un módulo de lotificación de 7 × 17 m.","Una vía principal conectada con la ciudad se desprende en calles secundarias para dar el mismo valor a cada predio. Las áreas de donación se ubican al frente, en relación directa con la ciudad."]},
+{id:"vinedos",t:"Fraccionamiento Viñedos",c:"Urbanismo",l:"Torreón, Coahuila, México",r:"Proyecto profesional",fit:1,
+ i:["vinedos-plan"],
+ d:["Propuesta de fraccionamiento de interés medio alto para la continuación del fraccionamiento Viñedos.","Un núcleo central comunal de forma orgánica y accesible se rodea de un circuito interior con doble acceso, que deja abierta la posibilidad de subdividir el predio."]},
+{id:"poetas",t:"Maqueta edificio Poetas",c:"Maquetas",l:"Torreón, Coahuila, México",r:"Desarrolladora URVE",
+ i:["maqueta-poetas"],
+ d:["Maqueta de venta para un edificio de vivienda vertical. Se planteó de forma monocromática con madera de okumé como recurso principal, en contraste con el negro de la cancelería y los barandales.","Incluye un sembrado de luces LED para iluminar la maqueta de noche."]},
+{id:"larua",t:"Maqueta Fraccionamiento La Rúa",c:"Maquetas",l:"Torreón, Coahuila, México",r:"Proyecto profesional",
+ i:["maqueta-larua"],
+ d:["Maqueta de venta de la segunda etapa del fraccionamiento La Rúa, Privada La Senda: lotificación, vialidades, áreas verdes y vegetación a escala."]}
+];
+const T=[
+ {t:"Imágenes generativas",s:"Midjourney · Stable Diffusion",i:"ia-1",d:"Exploración conceptual rápida de atmósferas, materiales y formas antes de modelar."},
+ {t:"Recorridos y animaciones",s:"Runway · Luma AI",i:"ia-4",d:"Recorridos virtuales y animaciones generados a partir de imágenes fijas."},
+ {t:"Segmentación por color",s:"Entrenamiento de modelos",i:"ia-seg",d:"Modelos que identifican objetos por color y los modifican según su forma y función, vinculados a un algoritmo de código."},
+ {t:"Del modelo 3D a la imagen",s:"Cottage, Parras, Coahuila",i:"ia-cottage",d:"Imagen generada por IA a partir del modelo de SketchUp, lista en segundos."},
+ {t:"ControlNet",s:"Control de geometría",i:"ia-controlnet",d:"Modificaciones en tiempo real que respetan la geometría y los parámetros establecidos."},
+ {t:"Canny",s:"Detección de bordes",i:"ia-canny",d:"Modelo que identifica las líneas de la imagen para respetar su geometría en predicciones futuras."}
+];
+const S=["AutoCAD","Revit","3ds Max","SketchUp","Lumion","V-Ray","Illustrator","Photoshop","QGIS","Microsoft Office"],SA=["Midjourney","Stable Diffusion","Runway","Luma AI","ControlNet"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const src=n=>"img/"+n+".jpg";
+$("soft").innerHTML=S.map(s=>`<span>${s}</span>`).join("")+SA.map(s=>`<span class="ai">${s}</span>`).join("");
+$("tecnicas").innerHTML=T.map(x=>`<article class="tec"><figure><img src="${src(x.i)}" alt="${esc(x.t)}"></figure><small>${esc(x.s)}</small><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></article>`).join("");
+const cats=["Todos",...new Set(P.map(p=>p.c))];
+let cat="Todos";
+const drawF=()=>{$("filtros").innerHTML=cats.map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("")};
+const drawG=()=>{
+ const L=P.filter(p=>cat==="Todos"||p.c===cat);
+ $("grid").innerHTML=L.map(p=>`<button class="card${p.big&&cat==="Todos"?" big":""}" data-id="${p.id}"><figure><img class="${p.fit?"fit":""}" src="${src(p.i[0])}" alt="${esc(p.t)}"></figure><h3>${esc(p.t)}</h3><div class="m"><span>${esc(p.l.split(",")[0])}</span><span>${esc(p.c)}${p.y?" · "+p.y:""}</span></div></button>`).join("");
+};
+drawF();drawG();
+$("filtros").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;drawF();drawG()});
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".card");if(b)location.hash=b.dataset.id});
+let cur=-1,slide=0;
+const V=$("vista"),SL=$("slides");
+const open=k=>{
+ const p=P[k];cur=k;slide=0;
+ $("vN").textContent=`Proyecto ${k+1} de ${P.length}`;
+ $("vC").textContent=p.c;$("vT").textContent=p.t;
+ $("vD").innerHTML=p.d.map(x=>`<p>${esc(x)}</p>`).join("");
+ const m=[["Ubicación",p.l],["Año",p.y],["Despacho / cliente",p.r],["Categoría",p.c],["Imágenes",p.i.length]].filter(x=>x[1]);
+ $("vM").innerHTML=m.map(([a,b])=>`<div class="dato"><span>${a}</span>${esc(b)}</div>`).join("");
+ SL.innerHTML=p.i.map((n,j)=>`<figure><a href="${src(n)}" target="_blank" rel="noopener" title="Ver en tamaño completo" style="display:block;height:100%;cursor:zoom-in"><img src="${src(n)}" alt="${esc(p.t)}, imagen ${j+1}" ${j?'loading="lazy"':""}></a></figure>`).join("");
+ $("thumbs").innerHTML=p.i.map((n,j)=>`<button data-j="${j}" aria-label="Ver imagen ${j+1}" aria-current="${j===0}"><img src="${src(n)}" alt=""></button>`).join("");
+ const one=p.i.length<2;$("gP").hidden=one;$("gX").hidden=one;$("thumbs").hidden=one;$("cont").hidden=one;
+ $("cont").textContent=`1 / ${p.i.length}`;
+ const a=P[(k-1+P.length)%P.length],b=P[(k+1)%P.length];
+ $("vPrev").querySelector("b").textContent=a.t;$("vNext").querySelector("b").textContent=b.t;
+ V.classList.add("on");document.body.classList.add("lock");V.scrollTop=0;SL.scrollLeft=0;
+ document.title=p.t+" — Bitacorai";
+ $("vClose").focus({preventScroll:true});
+};
+const close=()=>{V.classList.remove("on");document.body.classList.remove("lock");document.title="Bitacorai — Arquitectura";cur=-1};
+const go=j=>{const n=SL.children.length;slide=(j+n)%n;SL.scrollTo({left:slide*SL.clientWidth,behavior:"smooth"})};
+SL.addEventListener("scroll",()=>{const j=Math.round(SL.scrollLeft/Math.max(1,SL.clientWidth));if(j!==slide||true){slide=j;$("cont").textContent=`${j+1} / ${SL.children.length}`;[...$("thumbs").children].forEach((b,i)=>b.setAttribute("aria-current",i===j))}},{passive:true});
+$("gP").onclick=()=>go(slide-1);$("gX").onclick=()=>go(slide+1);
+$("thumbs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.j)});
+$("vClose").onclick=()=>{location.hash="proyectos"};
+$("vPrev").onclick=()=>{location.hash=P[(cur-1+P.length)%P.length].id};
+$("vNext").onclick=()=>{location.hash=P[(cur+1)%P.length].id};
+addEventListener("keydown",e=>{if(cur<0)return;if(e.key==="Escape")location.hash="proyectos";if(e.key==="ArrowLeft")go(slide-1);if(e.key==="ArrowRight")go(slide+1)});
+const route=()=>{const h=location.hash.slice(1);const k=P.findIndex(p=>p.id===h);if(k>=0)open(k);else if(cur>=0){close();const el=document.getElementById(h);if(el)el.scrollIntoView()}};
+addEventListener("hashchange",route);route();
+addEventListener("claude:export",e=>e.detail.setRows("#grid",P.map(p=>({Proyecto:p.t,Categoría:p.c,Ubicación:p.l,Año:p.y||"",Despacho:p.r,Descripción:p.d.join(" ")}))));
+}
+</script>
+</body>
+</html>
