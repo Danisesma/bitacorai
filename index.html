@@ -156,7 +156,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="bio">
     <h2>Estudio</h2>
     <p>Bitacorai es un grupo multidisciplinario de arquitectura que trabaja en todas las escalas del proyecto: del territorio y la planeación de fraccionamientos a la vivienda, el comercio y la hospitalidad, hasta el interiorismo y el mobiliario.</p>
-    <p>Con experiencia en España y México, el grupo integra la inteligencia artificial como herramienta de diseño y representación dentro de un flujo técnico de planos, modelos y detalles constructivos, para explorar nuevos conceptos arquitectónicos en cada proyecto.</p>
+    <p>Con experiencia en España y México, el grupo desarrolla cada proyecto con un flujo técnico de planos, modelos y detalles constructivos, para explorar nuevos conceptos arquitectónicos en cada encargo.</p>
   </div>
 </div></section>
 
@@ -299,7 +299,7 @@ const P=[
 const T=[
  {t:"Imágenes generativas",s:"Midjourney · Stable Diffusion",i:"ia-1",d:"Exploración conceptual rápida de atmósferas, materiales y formas antes de modelar."},
  {t:"Recorridos y animaciones",s:"Runway · Luma AI",i:"ia-4",d:"Recorridos virtuales y animaciones generados a partir de imágenes fijas."},
- {t:"Segmentación por color",s:"Entrenamiento de modelos",i:"ia-seg",d:"Modelos que identifican objetos por color y los modifican según su forma y función, vinculados a un algoritmo de código."},
+ {t:"Segmentación por color",s:"Mapa semántico",i:"ia-seg",fit:1,d:"La imagen de la derecha se lee como un mapa semántico (izquierda): cada color identifica un elemento del espacio, como muros, piso, mobiliario o cocina. Así el modelo reconoce cada objeto y puede modificarlo según su forma y función, vinculado a un algoritmo de código."},
  {t:"Del modelo 3D a la imagen",s:"Cottage, Parras, Coahuila",i:"ia-cottage",d:"Imagen generada por IA a partir del modelo de SketchUp, lista en segundos."},
  {t:"ControlNet",s:"Control de geometría",i:"ia-controlnet",d:"Modificaciones en tiempo real que respetan la geometría y los parámetros establecidos."},
  {t:"Canny",s:"Detección de bordes",i:"ia-canny",d:"Modelo que identifica las líneas de la imagen para respetar su geometría en predicciones futuras."}
@@ -313,7 +313,7 @@ const hauto=()=>{clearInterval(ht);if(!matchMedia("(prefers-reduced-motion:reduc
 $("hP").onclick=()=>hgo(hi-1);$("hX").onclick=()=>hgo(hi+1);
 $("hD").addEventListener("click",e=>{const b=e.target.closest("button");if(b)hgo([...$("hD").children].indexOf(b))});
 hauto();
-$("tecnicas").innerHTML=T.map(x=>`<article class="tec"><figure><img src="${src(x.i)}" alt="${esc(x.t)}"></figure><small>${esc(x.s)}</small><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></article>`).join("");
+$("tecnicas").innerHTML=T.map(x=>`<article class="tec"><figure><img src="${src(x.i)}" alt="${esc(x.t)}"${x.fit?' style="object-fit:contain"':""}></figure><small>${esc(x.s)}</small><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></article>`).join("");
 const cats=["Todos",...new Set(P.map(p=>p.c))];
 let cat="Todos";
 const drawF=()=>{$("filtros").innerHTML=cats.map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("")};
