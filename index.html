@@ -124,7 +124,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div></section>
 
 <style>
-#estudio .grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
+#estudio .grid2{display:grid;grid-template-columns:minmax(0,1fr);max-width:860px}
 #estudio h2{font-size:clamp(34px,5vw,52px);margin-bottom:22px}
 #estudio .bio p{margin:0 0 14px;max-width:60ch}
 .dato{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-block:12px;font-size:15px}
@@ -147,10 +147,6 @@ button{font:inherit;color:inherit;cursor:pointer}
     <p>Bitacorai es un grupo multidisciplinario de arquitectura que trabaja en todas las escalas del proyecto: del territorio y la planeación de fraccionamientos a la vivienda, el comercio y la hospitalidad, hasta el interiorismo y el mobiliario.</p>
     <p>Con experiencia en España y México, el grupo integra la inteligencia artificial como herramienta de diseño y representación dentro de un flujo técnico de planos, modelos y detalles constructivos, para explorar nuevos conceptos arquitectónicos en cada proyecto.</p>
   </div>
-  <div>
-    <h3>Herramientas</h3>
-    <div class="chips" id="soft"></div>
-  </div>
 </div></section>
 
 <style>
@@ -169,8 +165,7 @@ footer{padding:24px max(5vw,16px);display:flex;justify-content:space-between;gap
   <h2>Hablemos de tu próximo proyecto.</h2>
   <ul>
     <li><span>Correo</span><a href="mailto:sesma707@gmail.com">sesma707@gmail.com</a></li>
-    <li><span>Instagram</span><a href="https://instagram.com/danielsesma" target="_blank" rel="noopener">@danielsesma</a></li>
-    <li><span>Renders</span><a href="https://instagram.com/labitacoradedanielon" target="_blank" rel="noopener">@labitacoradedanielon</a></li>
+    <li><span>Instagram</span><a href="https://instagram.com/labitacoradedanielon" target="_blank" rel="noopener">@labitacoradedanielon</a></li>
     <li><span>LinkedIn</span>Daniel Sesma Hernández</li>
   </ul>
 </div></section>
@@ -298,11 +293,9 @@ const T=[
  {t:"ControlNet",s:"Control de geometría",i:"ia-controlnet",d:"Modificaciones en tiempo real que respetan la geometría y los parámetros establecidos."},
  {t:"Canny",s:"Detección de bordes",i:"ia-canny",d:"Modelo que identifica las líneas de la imagen para respetar su geometría en predicciones futuras."}
 ];
-const S=["AutoCAD","Revit","3ds Max","SketchUp","Lumion","V-Ray","Illustrator","Photoshop","QGIS","Microsoft Office"],SA=["Midjourney","Stable Diffusion","Runway","Luma AI","ControlNet"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const src=n=>"img/"+n+".jpg";
-$("soft").innerHTML=S.map(s=>`<span>${s}</span>`).join("")+SA.map(s=>`<span class="ai">${s}</span>`).join("");
 $("tecnicas").innerHTML=T.map(x=>`<article class="tec"><figure><img src="${src(x.i)}" alt="${esc(x.t)}"></figure><small>${esc(x.s)}</small><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></article>`).join("");
 const cats=["Todos",...new Set(P.map(p=>p.c))];
 let cat="Todos";
