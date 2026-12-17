@@ -44,7 +44,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <style>
 #inicio{position:relative;min-height:min(88vh,860px);display:grid;align-items:end;color:#fff;overflow:hidden}
-#inicio>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+#inicio .hs{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;opacity:0;transition:opacity .9s ease}
+#inicio .hs.on{opacity:1}
+.harr{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:52px;height:52px;border:0;background:rgba(18,18,17,.45);color:#fff;font-size:22px;display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.harr:hover{background:var(--acc);color:var(--on-acc)}
+.harr.p{left:max(2vw,10px)}.harr.x{right:max(2vw,10px)}
+.hdots{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.hdots button{width:28px;height:4px;padding:0;border:0;background:rgba(255,255,255,.45)}
+.hdots button[aria-current=true]{background:var(--acc)}
+@media(max-width:700px){.harr{top:38%;width:44px;height:44px}.hdots{justify-content:flex-start}}
 #inicio::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55))}
 .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:end;gap:clamp(20px,4vw,64px);padding:max(5vw,16px);padding-top:120px}
 .plate{background:var(--acc);color:var(--on-acc);padding:clamp(22px,3vw,40px);width:min(440px,100%)}
@@ -56,13 +64,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:700px){.hero-in{grid-template-columns:1fr}.hero-cap{justify-self:start;text-align:left}}
 </style>
 <section id="inicio">
-  <img src="img/salmo-1.jpg" alt="Casa Salmo, vivienda blanca escalonada sobre la ladera en Benisa" fetchpriority="high">
+  <img class="hs on" src="img/hero-1.jpg" alt="Casa Salmo, vivienda blanca escalonada sobre la ladera en Benisa" fetchpriority="high">
+  <img class="hs" src="img/hero-2.jpg" alt="Casa Salmo, comedor con vista al Mediterráneo y escalera volada">
+  <button class="harr p" id="hP" aria-label="Imagen anterior">←</button>
+  <button class="harr x" id="hX" aria-label="Imagen siguiente">→</button>
   <div class="hero-in">
     <div class="plate">
       <h1>Bitacorai</h1>
       <p>Grupo multidisciplinario con nuevos conceptos arquitectónicos para tus proyectos.</p>
     </div>
-    <div class="hero-cap"><b>Casa Salmo</b>Benisa, Comunidad Valenciana · 2023</div>
+    <div class="hero-cap"><b>Casa Salmo</b><span id="hCap">Exterior</span> · Benisa, Comunidad Valenciana<div class="hdots" id="hD"><button aria-label="Exterior" aria-current="true"></button><button aria-label="Interior" aria-current="false"></button></div></div>
   </div>
 </section>
 
@@ -296,6 +307,12 @@ const T=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const src=n=>"img/"+n+".jpg";
+const HS=[...document.querySelectorAll("#inicio .hs")],HC=["Exterior","Interior"];let hi=0,ht;
+const hgo=j=>{hi=(j+HS.length)%HS.length;HS.forEach((e,i)=>e.classList.toggle("on",i===hi));[...$("hD").children].forEach((b,i)=>b.setAttribute("aria-current",i===hi));$("hCap").textContent=HC[hi];hauto()};
+const hauto=()=>{clearInterval(ht);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)ht=setInterval(()=>hgo(hi+1),6000)};
+$("hP").onclick=()=>hgo(hi-1);$("hX").onclick=()=>hgo(hi+1);
+$("hD").addEventListener("click",e=>{const b=e.target.closest("button");if(b)hgo([...$("hD").children].indexOf(b))});
+hauto();
 $("tecnicas").innerHTML=T.map(x=>`<article class="tec"><figure><img src="${src(x.i)}" alt="${esc(x.t)}"></figure><small>${esc(x.s)}</small><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></article>`).join("");
 const cats=["Todos",...new Set(P.map(p=>p.c))];
 let cat="Todos";
